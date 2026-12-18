@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { toDatText } from 'siki-site-plugin-sdk'
-import { createTestContext, readManifest, runReply, runResolveUrl, runThread, runThreadList, runVote } from 'siki-site-plugin-sdk/testing'
+import { toDatText } from '@romtenma/siki-site-plugin-sdk'
+import { createTestContext, readManifest, runReply, runResolveUrl, runThread, runThreadList, runVote } from '@romtenma/siki-site-plugin-sdk/testing'
 import plugin, { bodyHtml, PAGE_SIZE, siteError } from '../src/index'
 
 // Pages are built here in the markup of occhan-nel.com (December 2026) rather than
