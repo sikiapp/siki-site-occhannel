@@ -287,3 +287,10 @@ test('a rating calls the like or unlike API with the site id', async () => {
 test('bodyHtml keeps line breaks and escapes text from the site', () => {
   assert.equal(bodyHtml('a<br />\n<b>b</b> &lt;c&gt;<br/>d'), 'a<br>b &lt;c&gt;<br>d')
 })
+
+test('getBoards returns the single site board', async () => {
+  const ctx = createTestContext({ domains })
+  const menu = await plugin.getBoards!(ctx)
+  assert.deepEqual(menu, [{ category: 'おっちゃんねる', boards: [{ title: 'おっちゃんねる', url: `${ORIGIN}/` }] }])
+  assert.equal(ctx.requests.length, 0)
+})

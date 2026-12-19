@@ -13,7 +13,7 @@
 // ちょべりぐ / ちょべりば ratings, as the built-in interpreter did.
 
 import type {
-  BoardInfo, BoardRef, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin, SiteRef,
+  BoardInfo, BoardMenuCategory, BoardRef, Post, PostContext, PostDraft, PostResult, SiteContext, SitePlugin, SiteRef,
   ThreadFetchOptions, ThreadPage, ThreadRef, ThreadRow, VoteKind, VoteResult,
 } from '@romtenma/siki-site-plugin-sdk'
 
@@ -68,6 +68,10 @@ const plugin: SitePlugin = {
   buildUrl(ref: SiteRef): string {
     if (ref.type === 'board') return `${ORIGIN}/`
     return threadUrl(ref.threadkey)
+  },
+
+  async getBoards(): Promise<BoardMenuCategory[]> {
+    return [{ category: 'おっちゃんねる', boards: [{ title: 'おっちゃんねる', url: `${ORIGIN}/` }] }]
   },
 
   async getBoardInfo(): Promise<BoardInfo> {
